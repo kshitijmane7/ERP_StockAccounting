@@ -1,7 +1,6 @@
 package com.pageClasses;
 
 import java.time.Duration;
-
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -11,11 +10,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Reporter;
 
-public class AddCoustomer 
+public class AddCustomer 
 {
 	WebDriver driver;
 
-	public AddCoustomer(WebDriver driver)
+	public AddCustomer(WebDriver driver)
 	{
 		this.driver=driver;	
 	}
@@ -132,3 +131,4 @@ public class AddCoustomer
 
 
 }
+

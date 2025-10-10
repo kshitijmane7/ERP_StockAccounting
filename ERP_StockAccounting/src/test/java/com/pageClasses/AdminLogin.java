@@ -8,6 +8,10 @@ import org.testng.Reporter;
 public class AdminLogin
 {
 	WebDriver driver;
+	public AdminLogin(WebDriver driver){
+		this.driver=driver;
+	}
+	//this.driver=driver;
 	@FindBy(name = "username")
 	WebElement objuser;
 	@FindBy(xpath = "//input[@id='password']")
@@ -15,10 +19,12 @@ public class AdminLogin
 	@FindBy(id = "btnsubmit")
 	WebElement objloginbtn;
 	
-	public void adminLogin(String user, String pass)
+	public void adminLogin(String user, String pass) throws InterruptedException
 	{
+		 Thread.sleep(1000);
 		objuser.clear();
 		objuser.sendKeys(user);
+		 Thread.sleep(1000);
 		objpass.clear();
 		objpass.sendKeys(pass);
 		objloginbtn.click();

@@ -1,7 +1,5 @@
 package com.pageClasses;
-
 import java.time.Duration;
-
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -20,7 +18,7 @@ public class AddSupplier
 		this.driver=driver;	
 	}
 
-	@FindBy(xpath= "(//a[contains(.,'Suppliers')])[2]")
+	@FindBy(xpath= "//li[@id='mi_a_suppliers']")
 	WebElement click_supplier;
 
 	@FindBy(xpath = "(//span[contains(@data-caption,'Add')])[1]")
@@ -48,7 +46,7 @@ public class AddSupplier
 	WebElement enter_PhoneNumber;
 
 	@FindBy(name = "x__Email")
-	WebDriver enter_Email;
+	WebElement enter_Email;
 
 	@FindBy(name = "x_Mobile_Number")
 	WebElement enter_mobileNumber;
@@ -72,7 +70,7 @@ public class AddSupplier
 	WebElement enter_searchTextbox;
 
 	@FindBy(xpath = "//button[@id='btnsubmit']")
-	WebElement click_searchButton;
+	WebElement click_searchButton; 
 
 	@FindBy(xpath = "//table[@class='table ewTable']/tbody/tr[1]/td[6]")
 	WebElement webtable;
@@ -80,9 +78,10 @@ public class AddSupplier
 	public boolean validate_supplier(String suppliername, String address, String city, String country, 
 			String contactPerson, String phonenumber, String Email,String mobileNumber, String Notes) throws Throwable
 	{
+	
 		Actions ac = new Actions(driver);
-		WebDriverWait mywait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		ac.moveToElement(this.click_supplier).click().perform();
+		WebDriverWait mywait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		ac.moveToElement(this.click_supplier).click().build().perform();
 		mywait.until(ExpectedConditions.elementToBeClickable(this.click_Addicon));
 		ac.moveToElement(this.click_Addicon).click().perform();
 		mywait.until(ExpectedConditions.visibilityOf(this.capture_suppliernumber));
@@ -94,8 +93,10 @@ public class AddSupplier
 		this.enter_country.sendKeys(country);
 		this.enter_contactperson.sendKeys(contactPerson);
 		this.enter_PhoneNumber.sendKeys(phonenumber);
+		this.enter_Email.sendKeys(Email);
 		this.enter_mobileNumber.sendKeys(mobileNumber);
 		this.enter_Notes.sendKeys(Notes);
+		
 		
 		this.clickAddbtn.sendKeys(Keys.ENTER);
 		Thread.sleep(2000);

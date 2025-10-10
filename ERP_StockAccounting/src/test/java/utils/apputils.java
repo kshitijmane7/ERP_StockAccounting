@@ -1,20 +1,14 @@
 package utils;
-
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.Properties;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.BeforeTest;
-
 import com.pageClasses.AdminLogin;
 import com.pageClasses.AdminLogout;
+//import com.pageClasses.AdminLogout;
 
 public class apputils 
 {
@@ -44,8 +38,6 @@ public class apputils
 			}
         	
 		}
-
-
 
 	}
 	@AfterMethod

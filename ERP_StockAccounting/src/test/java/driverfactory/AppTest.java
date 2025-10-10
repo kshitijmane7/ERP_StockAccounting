@@ -1,4 +1,4 @@
-
+ 
 package driverfactory;
 
 
@@ -26,10 +26,10 @@ public class AppTest extends  apputils
 	ExtentReports reports;
 	ExtentTest logger;
 	ExcelFileUtil xl ;
-	@Test(priority = 0,enabled = false)
+	@Test(priority = 0,enabled = false)				
 	public void verify_sipplier() throws Throwable
 	{
-	  reports = new ExtentReports("./target/ExtentReports/supplier.html");
+	  reports = new ExtentReports("./target/ExtentReports/Erp.html");
 		xl = new ExcelFileUtil(fileInputpath);
 		int rc = xl.rowCount("supplierdata");
 		Reporter.log("No of rows in supplier sheet"+rc, true);
